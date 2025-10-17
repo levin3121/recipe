@@ -1,0 +1,37 @@
+# recipe.yml
+name: esx_essentialsmode_identity
+description: Erweiterung von EssentialsMode mit Identity und Datenbankanbindung
+version: 1.0.0
+author: DeinName
+
+dependencies:
+  - es_extended
+  - mysql-async
+  - essentialsmode
+
+database:
+  host: localhost
+  port: 3306
+  username: root
+  password: password
+  database: esx_database
+
+scripts:
+  - server/main.lua
+  - client/main.lua
+
+server:
+  scripts:
+    - "@mysql-async/lib/MySQL.lua"
+    - "config.lua"
+    - "server/main.lua"
+
+client:
+  scripts:
+    - "client/main.lua"
+
+config:
+  esx:
+    enable_identity: true
+    default_job: "unemployed"
+    default_money: 500
